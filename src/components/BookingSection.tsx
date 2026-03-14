@@ -3,8 +3,23 @@ import { Instagram, Mail, Phone } from 'lucide-react';
 
 const BookingSection = () => {
   return (
-    <section id="booking" className="border-y border-border bg-card/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+    <section id="booking" className="relative border-y border-border overflow-hidden">
+      {/* Video background — muted, no sound */}
+      <div className="absolute inset-0 z-0">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="h-full w-full object-cover"
+          aria-hidden
+        >
+          <source src="/morepics/grok-video-99876b8a-3475-4e20-a845-f349f0bea5bc.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        {/* Frosted panel + text shadow for readability over video */}
+        <div className="max-w-3xl mx-auto rounded-2xl bg-black/30 backdrop-blur-md px-6 sm:px-10 py-10 sm:py-14 [text-shadow:0_1px_3px_rgba(0,0,0,0.8),0_0_24px_rgba(0,0,0,0.4)]">
         {/* Part A — Editorial block */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -80,6 +95,7 @@ const BookingSection = () => {
             Book a Website →
           </a>
         </motion.div>
+        </div>
       </div>
     </section>
   );
