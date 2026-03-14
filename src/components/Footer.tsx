@@ -34,6 +34,8 @@ const Footer = () => {
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
                 <input
+                  id="footer-email"
+                  name="email"
                   type="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
@@ -56,11 +58,13 @@ const Footer = () => {
       {/* Bottom */}
       <div className="border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="font-display text-lg tracking-[0.2em] text-gold-gradient">AETHER</span>
+          <span className="font-display text-lg tracking-[0.2em] text-gold-gradient">
+            AETHER
+          </span>
           <div className="flex gap-6 font-body text-xs text-muted-foreground tracking-wider">
-            <a href="#" className="hover:text-foreground transition-colors">Privacy</a>
-            <a href="#" className="hover:text-foreground transition-colors">Terms</a>
-            <a href="#" className="hover:text-foreground transition-colors">Contact</a>
+            <a href="https://instagram.com/haraelmajor" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Instagram</a>
+            <a href="mailto:haraelwebdesign@gmail.com" className="hover:text-foreground transition-colors">Email</a>
+            <a href="tel:+15124344718" className="hover:text-foreground transition-colors">(512) 434-4718</a>
           </div>
           <p className="text-xs text-muted-foreground font-body">© 2026 AETHER Audio. All rights reserved.</p>
         </div>

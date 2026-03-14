@@ -76,8 +76,20 @@ const CartDrawer = () => {
                     <span>Total</span>
                     <span className="text-gold-gradient">${total.toFixed(2)}</span>
                   </div>
-                  <button className="w-full py-4 bg-gold-gradient text-primary-foreground font-body font-semibold tracking-wider uppercase text-sm rounded-sm hover:opacity-90 transition-opacity">
-                    Checkout
+                  <p className="text-center text-xs text-muted-foreground font-body pb-2">
+                    This store is a live portfolio demo by{' '}
+                    <span className="text-primary">Harael Major Web Design</span>
+                  </p>
+                  <button
+                    onClick={() => {
+                      setIsOpen(false);
+                      setTimeout(() => {
+                        document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+                      }, 300);
+                    }}
+                    className="w-full py-4 bg-gold-gradient text-primary-foreground font-body font-semibold tracking-wider uppercase text-sm rounded-sm hover:opacity-90 transition-opacity"
+                  >
+                    Book a Website Like This →
                   </button>
                   <p className="text-center text-xs text-muted-foreground font-body">Free shipping on orders over $200</p>
                 </div>

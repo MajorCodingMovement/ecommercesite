@@ -26,6 +26,12 @@ const StickyNav = () => {
             <a href="#products" className="text-muted-foreground hover:text-foreground transition-colors">Shop</a>
             <a href="#story" className="text-muted-foreground hover:text-foreground transition-colors">Story</a>
             <a href="#trust" className="text-muted-foreground hover:text-foreground transition-colors">Support</a>
+            <button
+              onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
+              className="px-4 py-2 bg-gold-gradient text-primary-foreground font-body text-sm font-semibold tracking-wider uppercase rounded-sm hover:opacity-90 transition-opacity"
+            >
+              Book Now
+            </button>
           </div>
 
           <div className="flex items-center gap-4">
@@ -78,6 +84,21 @@ const StickyNav = () => {
                   {label}
                 </motion.a>
               ))}
+              <motion.div
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 3 * 0.07 }}
+              >
+                <button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="w-full py-3 px-4 bg-gold-gradient text-primary-foreground font-body text-sm font-semibold tracking-wider uppercase rounded-sm hover:opacity-90 transition-opacity text-center"
+                >
+                  Book Now
+                </button>
+              </motion.div>
             </div>
           </motion.div>
         )}

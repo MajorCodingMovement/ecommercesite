@@ -1,13 +1,8 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { TextEffect } from '@/components/ui/text-effect';
-import { useCart } from '@/context/CartContext';
-import { products } from '@/data/products';
-import heroImage from '@/assets/hero-product.png';
 
 const HeroSection = () => {
-  const { addToCart } = useCart();
-  const flagship = products[0];
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -21,13 +16,17 @@ const HeroSection = () => {
       className="relative min-h-screen min-h-[100svh] flex items-center overflow-hidden"
     >
       {/* Background */}
-      <div className="absolute inset-0 bg-background">
-        <div className="absolute inset-0 bg-gradient-to-b from-background/0 via-background/40 to-background z-10" />
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-background/50 z-10" />
         <motion.div style={{ y: backgroundY }} className="w-full h-full">
-          <img
-            src={heroImage}
-            alt="AETHER Pro Elite earbuds floating in dramatic lighting"
-            className="w-full h-full object-cover opacity-70"
+          <video
+            src="/hero-video.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover opacity-95 brightness-[2] contrast-105"
+            aria-label="Hero background"
           />
         </motion.div>
       </div>
@@ -48,7 +47,9 @@ const HeroSection = () => {
             className="font-display text-[clamp(2.4rem,8vw,4.5rem)] sm:text-5xl sm:text-6xl lg:text-7xl leading-[1.1] mb-6"
           >
             Sound, <br />
-            <span className="text-gold-gradient italic">Refined.</span>
+            <span className="text-gold-gradient italic">
+Refined.
+            </span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -65,10 +66,10 @@ const HeroSection = () => {
             className="flex flex-col sm:flex-row gap-4"
           >
             <button
-              onClick={() => addToCart(flagship)}
+              onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
               className="w-full sm:w-auto px-8 py-4 bg-gold-gradient text-primary-foreground font-body font-semibold tracking-wider uppercase text-sm rounded-sm hover:opacity-90 transition-opacity glow-gold"
             >
-              Shop Now — ${flagship.price}
+              Book a Website →
             </button>
             <a
               href="#products"

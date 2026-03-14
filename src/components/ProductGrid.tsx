@@ -51,7 +51,7 @@ const ProductCard = ({ product, index }: { product: Product; index: number }) =>
         <motion.div
           initial={false}
           animate={{ opacity: hovered ? 1 : 0 }}
-          className="absolute inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center z-20"
+          className="absolute inset-0 bg-background/60 backdrop-blur-sm flex flex-col items-center justify-center z-20"
         >
           <button
             onClick={() => addToCart(product)}
@@ -60,16 +60,28 @@ const ProductCard = ({ product, index }: { product: Product; index: number }) =>
             <ShoppingBag className="w-4 h-4" />
             Quick Add
           </button>
+          <button
+            onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
+            className="text-xs font-body text-muted-foreground hover:text-foreground transition-colors tracking-wider uppercase mt-2"
+          >
+            Build something like this →
+          </button>
         </motion.div>
 
         {/* Mobile-only always-visible quick add bar */}
-        <div className="md:hidden absolute bottom-0 left-0 right-0 bg-background/80 backdrop-blur-sm py-3 flex justify-center z-20">
+        <div className="md:hidden absolute bottom-0 left-0 right-0 bg-background/80 backdrop-blur-sm py-3 flex justify-between px-4 z-20">
           <button
             onClick={() => addToCart(product)}
             className="text-xs font-body font-semibold tracking-wider uppercase flex items-center gap-2 text-foreground min-h-[44px]"
           >
             <ShoppingBag className="w-3 h-3" />
             Quick Add
+          </button>
+          <button
+            onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}
+            className="text-xs font-body text-muted-foreground tracking-wider uppercase min-h-[44px]"
+          >
+            Build this →
           </button>
         </div>
       </div>
